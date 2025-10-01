@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { Header } from '../components/header/header';
+import { Header } from './components/header/header';
 import { Dashboard } from '../pages/dashboard/dashboard';
 
 @Component({

@@ -1,0 +1,59 @@
+/* src/app/components/online-visitors-card/online-visitors-card.component.scss */
+:host {
+  // Faz o componente ocupar o espaço alocado no grid
+  display: block;
+}
+
+.card-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  display: flex;
+  overflow: hidden; // Garante que a barra roxa não saia do border-radius
+}
+
+.highlight-bar {
+  width: 15px;
+  background-color: #8a2be2; // Um roxo similar ao da imagem
+}
+
+.content {
+  padding: 1.5rem;
+  width: 100%;
+}
+
+.main-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.visitors-count {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.title-comparison {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.comparison {
+  color: #28a745; // Verde para a comparação
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.footer-note {
+  margin-top: 1rem;
+  color: #888;
+  font-size: 0.85rem;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 1rem;
+}
