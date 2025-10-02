@@ -1,7 +1,41 @@
 .dashboard-grid {
-  padding: 2rem;
+  padding: 0 2rem 2rem 2rem;
   display: grid;
-  // Define colunas que se ajustam automaticamente ao tamanho da tela
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem; // Espaçamento entre os cards
+  gap: 1.5rem;
+
+  // Definimos 3 colunas principais
+  grid-template-columns: 350px 1fr 350px;
+
+  // Nosso mapa do layout, agora mais limpo
+  grid-template-areas:
+    "left-column center-column right-column";
+}
+
+/* Atribuímos cada grupo de colunas a uma área do mapa */
+#left-column { grid-area: left-column; }
+#center-column { grid-area: center-column; }
+#right-column { grid-area: right-column; }
+
+
+/* ESTILOS PARA ORGANIZAR OS GRUPOS INTERNOS */
+
+// Organiza os itens dentro de cada uma das 3 colunas
+.column-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+// Organiza os 4 cards de info em um grid 2x2
+.stats-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+// Organiza os 2 cards do topo (Pageviews e UV) lado a lado
+.top-stats-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }

@@ -1,17 +1,20 @@
 <div class="card-container">
-  <div class="highlight-bar"></div>
-  <div class="content">
-    <div class="main-stats">
-      <span class="visitors-count">1096</span>
-      <div class="title-comparison">
-        <span class="title">Visitantes online</span>
-        <span class="comparison">
-          &#x2197; Comparação
-        </span>
-      </div>
+  <div class="main-stats">
+    <div class="title-section">
+      <span><br><br></span>
+      <span class="title">Visitantes online</span>
+      <span class="visitors-count">{{ count }}</span>
     </div>
-    <div class="footer-note">
-      No último meu, seu máximo foi de <strong>2389</strong>.
+  </div>
+
+  <div id="comparison-card">
+    <div class="comparison-header">
+      <i class="icon-clock"></i> Comparação
+    </div>
+    <div class="comparison-body">
+      Neste horário, o número de visitantes online em seu site normalmente é entre 0 e 1298. Hoje você está em <span class="highlight-count">{{ count }}</span>.
+      <br><br>
+      No último mês, seu máximo foi de <strong>2389</strong>.
     </div>
   </div>
 </div>

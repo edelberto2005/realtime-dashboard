@@ -1,14 +1,34 @@
 <header class="main-header">
-  <div class="header-left">
+  <div class="title-row">
     <h2>Real Time</h2>
     <p>Análise em tempo real</p>
   </div>
-  <div class="header-right">
+
+  <div class="controls-bar">
     <div class="search-box">
-      <span>&#x1F50D;</span> <input type="text" placeholder="Pesquisar...">
+      <span class="icon">&#x1F50D;</span> <input type="text" placeholder="Pesquisar...">
     </div>
-    <button class="filter-btn">Todas as categorias</button>
-    <button class="filter-btn">Todos os autores</button>
-    <button class="filter-btn active">Filtros</button>
+
+    <button class="dropdown-btn">
+      Todas as categorias <span class="icon-arrow">&#9662;</span>
+    </button>
+    <button class="dropdown-btn">
+      Todos os autores <span class="icon-arrow">&#9662;</span>
+    </button>
+
+    <div class="filters-input">
+      <span class="filter-pill">
+        Visitante <span class="close-icon">&times;</span>
+      </span>
+      <span class="filter-pill">
+        Assinante <span class="close-icon">&times;</span>
+      </span>
+      <span class="icon icon-search-right">&#x1F50D;</span>
+    </div>
+
+    <div class="spacer"></div>
+
+    <button class="icon-btn">
+      <span class="icon">&#x2630;</span> </button>
   </div>
 </header>

@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+// src/app/app.ts
 
+import { Component } from '@angular/core';
 import { Header } from './components/header/header';
-import { Dashboard } from '../pages/dashboard/dashboard';
+import { DashboardComponent } from '../pages/dashboard/dashboard';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    RouterOutlet,
     Header,
-    Dashboard
+    // E CORREÇÃO AQUI TAMBÉM 👇
+    DashboardComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'

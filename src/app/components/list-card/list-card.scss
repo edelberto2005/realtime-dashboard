@@ -1,0 +1,105 @@
+/* src/app/components/list-card/list-card.scss */
+
+.list-card-container {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+    margin: 0;
+}
+
+.filter-button {
+    /* Reset da aparência padrão do navegador */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    /* Estilos do nosso "botão" */
+    border: 1px solid #ccc;
+    background-color: #fff;
+    padding: 0.4rem 1.8rem 0.4rem 0.8rem;
+    /* Espaço extra na direita para a seta */
+    border-radius: 5px;
+    color: #555;
+    cursor: pointer;
+    font-family: inherit;
+    /* Usa a mesma fonte do resto da página */
+    font-size: 1em;
+    /* Usa o mesmo tamanho de fonte */
+
+    /* Seta customizada (desenhada com SVG) */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 16px 12px;
+
+    margin-left: auto;
+}
+
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.progress-bar-fill {
+    background-color: #8a2be2; // Cor padrão
+    border-radius: 10px;
+    height: 100%;
+}
+
+/* ================================================= */
+/* ==== ESTILO 'DEFAULT' (para Tráfego / Origem) ==== */
+/* ================================================= */
+.style-default {
+    .item-details {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .progress-bar-container {
+        width: 100%;
+        background-color: #e9ecef;
+        border-radius: 10px;
+        height: 8px;
+    }
+}
+
+/* ================================================= */
+/* ==== ESTILO 'ALTERNATIVE' (para Tipo de Usuário) ==== */
+/* ================================================= */
+.style-alternative {
+    .list-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .item-details {
+        display: flex;
+        flex-grow: 1; // Ocupa o espaço disponível
+        justify-content: space-between; // Separa o label e o value
+    }
+
+    .progress-bar-container {
+        width: 100px;
+        background-color: #e9ecef;
+        border-radius: 10px;
+        height: 8px;
+        flex-shrink: 0; // Impede a barra de encolher
+    }
+}

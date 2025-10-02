@@ -1,59 +1,98 @@
-/* src/app/components/online-visitors-card/online-visitors-card.component.scss */
+/* src/app/components/online-visitors-card/online-visitors-card.scss */
 :host {
-  // Faz o componente ocupar o espaço alocado no grid
   display: block;
+  position: relative; 
 }
 
 .card-container {
-  background-color: #fff;
+  background-color: #8a2be2; // Roxo
+  color: #fff;
   border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-  display: flex;
-  overflow: hidden; // Garante que a barra roxa não saia do border-radius
-}
-
-.highlight-bar {
-  width: 15px;
-  background-color: #8a2be2; // Um roxo similar ao da imagem
-}
-
-.content {
-  padding: 1.5rem;
-  width: 100%;
+  box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+  width: 100%; 
+  min-height: 165px;
+  position: relative; // O container é a referência de posicionamento
+  // A linha text-align: left; foi removida daqui.
 }
 
 .main-stats {
+  // Aplicamos o posicionamento absoluto a este div
+  position: absolute; 
+  z-index: 1;
+  text-align: left; // Garantimos o alinhamento aqui
+
+  /* ============================================== */
+  /* ==== CONTROLE A POSIÇÃO DO TEXTO AQUI ==== */
+  /* ============================================== */
+  top: 25px;  // Distância do topo do card roxo
+  left: 30px; // Distância da esquerda do card roxo
+}
+
+.title-section {
+  .title { font-size: 1rem; }
+  .visitors-count {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-top: 0.5rem;
+  }
+}
+
+#comparison-card {
+  position: absolute;
+  z-index: 2;
+  top: 30%;
+  left: 44%;
+
+  background-color: #fff; // Este será o fundo do "corpo"
+  overflow: hidden; // 2. IMPORTANTE: Garante que os filhos respeitem as bordas arredondadas
+  
+  /* Estilos do card (sombra, etc.) permanecem os mesmos */
+  color: #333;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 62%;
+  height: 135px;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.comparison-header {
+  font-weight: bold;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.5rem;
+  
+  /* ============================================== */
+  /* ==== MUDANÇAS AQUI ==== */
+  /* ============================================== */
+  background-color: #eceff1; // 3. Cor de fundo cinza clara para o header
+  padding: 0.5rem 0.75rem; // 4. Adicionamos o padding aqui
+  border-bottom: 1px solid #eee; // Adiciona uma linha divisória sutil
 }
 
-.visitors-count {
-  font-size: 3.5rem;
-  font-weight: bold;
-  color: #333;
+.comparison-body {
+  color: #555;
+  padding: 0.5rem; // 5. Adicionamos o padding aqui
 }
 
-.title-comparison {
+.title-section {
+  // PASSO CRÍTICO: Usamos flexbox para empilhar os elementos
   display: flex;
   flex-direction: column;
+  align-items: flex-start; // Garante que fiquem alinhados à esquerda
+
+  .title {
+    font-size: 1.0rem;
+    color: #dac5f4;
+  }
+  .visitors-count {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 0.5rem; // Espaçamento entre o título e o número
+  }
 }
 
-.title {
-  font-size: 1.2rem;
-  color: #555;
-}
-
-.comparison {
-  color: #28a745; // Verde para a comparação
-  font-weight: bold;
-  font-size: 0.9rem;
-}
-
-.footer-note {
-  margin-top: 1rem;
-  color: #888;
-  font-size: 0.85rem;
-  border-top: 1px solid #f0f0f0;
-  padding-top: 1rem;
-}
+.comparison-body { color: #555;}
+.highlight-count { color: #8a2be2; font-weight: bold; }
+.icon-clock::before { content: '🕒'; }

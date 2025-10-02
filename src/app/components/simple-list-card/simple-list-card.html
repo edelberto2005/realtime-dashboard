@@ -1,0 +1,9 @@
+<div class="card-container">
+  <h3 class="card-title">{{ title }}</h3>
+  <ul class="simple-list">
+    <li *ngFor="let item of items">
+      <span>{{ item.label }}</span>
+      <strong>{{ item.value }}</strong>
+    </li>
+  </ul>
+</div>

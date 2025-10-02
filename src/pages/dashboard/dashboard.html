@@ -1,6 +1,32 @@
-<div class="dashboard-grid">
-  <app-online-visitors-card></app-online-visitors-card>
+<div class="dashboard-grid" *ngIf="dashboardData">
 
-  <app-info-card title="Recirculação" value="8%"></app-info-card>
-  <app-info-card title="Tempo Engajado" value="0:31"></app-info-card>
+  <div id="left-column" class="column-group">
+    <app-online-visitors-card id="kpi" [count]="dashboardData.onlineVisitors"></app-online-visitors-card>
+
+    <div class="stats-group">
+      <app-info-card title="Recirculação" [value]="dashboardData.recirculation + '%'"></app-info-card>
+      <app-info-card title="Tempo Engajado" [value]="dashboardData.engagedTime"></app-info-card>
+      <app-info-card title="Rolagem Média" [value]="dashboardData.avgScroll + '%'"></app-info-card>
+      <app-info-card title="RFV Médio" [value]="dashboardData.avgRfv.toString()"></app-info-card>
+    </div>
+
+    <app-list-card title="Tipo de usuários" [items]="dashboardData.userTypes" [layoutStyle]="'alternative'"></app-list-card>
+    <app-list-card title="RFV (Recência, Frequência e Volume)" [items]="dashboardData.rfvData" [layoutStyle]="'alternative'"></app-list-card>
+  </div>
+
+  <div id="center-column" class="column-group">
+    <div class="top-stats-wrapper">
+      <app-stat-block title="Hoje até agora..." [value]="dashboardData.pageviews.toString()" subtitle="Pageviews"></app-stat-block>
+      <app-stat-block title="Visitantes únicos" [value]="dashboardData.uv.toString()" subtitle="UV"></app-stat-block>
+    </div>
+    <app-traffic-chart></app-traffic-chart>
+    <app-top-pages-table [pages]="dashboardData.topPagesData"></app-top-pages-table>
+  </div>
+
+  <div id="right-column" class="column-group">
+    <app-list-card title="Tráfego / Origem" [items]="dashboardData.trafficOriginData" valueUnit="%" [showFilter]="true"></app-list-card>
+    <app-simple-list-card title="Referências" [items]="dashboardData.referralsData"></app-simple-list-card>
+    <app-simple-list-card title="Categoria de Páginas" [items]="dashboardData.pageCategoriesData"></app-simple-list-card>
+  </div>
+
 </div>

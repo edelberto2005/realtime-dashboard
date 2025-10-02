@@ -1,0 +1,35 @@
+<div class="chart-card-container">
+  <div class="chart-header">
+    <div class="title-group">
+      <h3 class="card-title">Tráfego em Tempo Real</h3>
+      <p class="card-subtitle">Visitantes por fonte de tráfego nas últimas 24 horas</p>
+    </div>
+
+    <div class="chart-legend">
+      <div class="legend-item">
+        <span class="legend-dot dot-interno"></span>
+        <span class="legend-label">Interno</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot dot-busca"></span>
+        <span class="legend-label">Busca</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot dot-social"></span>
+        <span class="legend-label">Social</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot dot-direto"></span>
+        <span class="legend-label">Direto</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-wrapper">
+    <canvas baseChart
+      [type]="lineChartType"
+      [data]="lineChartData"
+      [options]="lineChartOptions">
+    </canvas>
+  </div>
+</div>

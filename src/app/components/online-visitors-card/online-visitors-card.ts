@@ -1,11 +1,14 @@
-import { Component } from '@angular/core';
+// src/app/components/online-visitors-card/online-visitors-card.component.ts
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-online-visitors-card',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './online-visitors-card.html',
   styleUrl: './online-visitors-card.scss'
 })
-export class OnlineVisitorsCard {
-
+export class OnlineVisitorsCardComponent {
+  @Input() count: number = 0;
 }

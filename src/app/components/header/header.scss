@@ -1,18 +1,15 @@
-/* src/app/components/header/header.component.scss */
+
 .main-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e0e0e0;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 2rem; // Espaçamento geral
 }
 
-.header-left {
+.title-row {
+  margin-bottom: 1.5rem;
+
   h2 {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 600;
   }
   p {
     margin: 0;
@@ -21,37 +18,99 @@
   }
 }
 
-.header-right {
+.controls-bar {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 1rem;
   display: flex;
   align-items: center;
-  gap: 1rem; // Espaçamento entre os itens
+  gap: 1rem;
 }
 
-.search-box {
+.icon {
+  color: #888;
+}
+
+/* INPUTS E BOTÕES */
+
+.search-box, .filters-input {
   display: flex;
   align-items: center;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 0.5rem;
+  gap: 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.6rem;
+  flex-grow: 1; // Faz com que ocupem o espaço disponível
 
   input {
     border: none;
     outline: none;
-    margin-left: 0.5rem;
-    font-size: 1rem;
+    font-size: 0.9rem;
+    width: 100%;
   }
 }
 
-.filter-btn {
-  padding: 0.6rem 1rem;
-  border: 1px solid #ccc;
-  border-radius: 5px;
+.dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e0e0e0;
   background-color: #fff;
-  cursor: pointer;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
   font-size: 0.9rem;
+  color: #555;
+  cursor: pointer;
+  white-space: nowrap; // Impede que o texto quebre
+}
 
-  &.active {
-    background-color: #eef; // Um azul claro para o botão ativo
-    border-color: #aab;
+.icon-arrow {
+  font-size: 0.7rem;
+}
+
+/* FILTROS COM "PILLS" */
+
+.filters-input {
+  background-color: #f9f9f9; // Fundo cinza claro
+  flex-grow: 2; // Faz este campo ser maior que os outros
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #e9d8ff; // Roxo bem claro
+  color: #6f42c1;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.close-icon {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.icon-search-right {
+  margin-left: auto; // Empurra o ícone de lupa para a direita
+}
+
+/* ESPAÇADOR E BOTÃO FINAL */
+
+.spacer {
+  flex-grow: 1; // Ocupa todo o espaço restante para empurrar o botão para o final
+}
+
+.icon-btn {
+  border: 1px solid #e0e0e0;
+  background-color: #fff;
+  padding: 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  
+  .icon {
+    font-size: 1.2rem;
   }
 }

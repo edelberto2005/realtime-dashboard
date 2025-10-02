@@ -1,0 +1,22 @@
+<div class="list-card-container" [ngClass]="'style-' + layoutStyle">
+    <div class="card-header">
+        <h3 class="card-title">{{ title }}</h3>
+        <select *ngIf="showFilter" class="filter-button">
+            <option>Origem</option>
+        </select>
+    </div>
+
+    <ul class="item-list">
+        <li *ngFor="let item of items" class="list-item">
+            <div class="item-details">
+                <span class="item-label">{{ item.label }}</span>
+                <strong class="item-value">{{ item.value }}{{ valueUnit }}</strong>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" [style.width.%]="calculatePercentage(item.value)"
+                    [style.backgroundColor]="item.color">
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>

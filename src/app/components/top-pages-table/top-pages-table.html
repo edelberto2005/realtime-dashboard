@@ -1,0 +1,24 @@
+<div class="table-card-container">
+  <h3 class="card-title">Páginas Mais Acessadas</h3>
+  <table class="pages-table">
+    <thead>
+      <tr>
+        <th>UV</th>
+        <th>Página</th>
+        <th>Tempo Engajado</th>
+        <th>% Scrolling</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let page of pages">
+        <td>{{ page.uv }}</td>
+        <td>
+          <div class="page-title">{{ page.pageTitle }}</div>
+          <div class="page-url">{{ page.pageUrl }}</div>
+        </td>
+        <td>{{ page.engagedTime }}</td>
+        <td>{{ page.scrolling }}%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
