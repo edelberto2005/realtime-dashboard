@@ -1,28 +1,33 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { LucideAngularModule, Paperclip } from 'lucide-angular';
 
-// Vamos importar o futuro componente aqui para que a tabela o reconheça
+// Importamos apenas o componente do minigráfico que é autossuficiente
 import { SparklineChartComponent } from '../sparkline-chart/sparkline-chart';
 
-// A interface é atualizada para incluir os dados do gráfico
 export interface PageData {
   uv: number;
   pageTitle: string;
   pageUrl: string;
   engagedTime: string;
   scrolling: number;
-  trendData: number[]; // Propriedade restaurada
+  tags: string[];
 }
 
 @Component({
   selector: 'app-top-pages-table',
   standalone: true,
-  // Adicionamos o SparklineChartComponent aos imports
-  imports: [CommonModule, SparklineChartComponent], 
+  imports: [
+    CommonModule,
+    LucideAngularModule,
+    SparklineChartComponent
+  ],
   templateUrl: './top-pages-table.html',
   styleUrl: './top-pages-table.scss'
 })
 export class TopPagesTableComponent {
   @Input() pages: PageData[] = [];
+  
+  readonly PaperclipIcon = Paperclip;
 }
 

@@ -1,3 +1,5 @@
+/* src/app/components/top-pages-table/top-pages-table.scss */
+
 .table-card-container {
   background-color: #fff;
   border-radius: 8px;
@@ -12,7 +14,7 @@
 
 .pages-table {
   width: 100%;
-  border-collapse: collapse; // Remove espaço entre as células
+  border-collapse: collapse;
   font-size: 0.9rem;
 }
 
@@ -20,6 +22,7 @@ th, td {
   padding: 0.75rem;
   text-align: left;
   border-bottom: 1px solid #f0f0f0;
+  vertical-align: top; /* Alinha o conteúdo no topo da célula */
 }
 
 thead th {
@@ -28,12 +31,23 @@ thead th {
 }
 
 tbody tr:last-child td {
-  border-bottom: none; // Remove a borda da última linha
+  border-bottom: none;
 }
 
 .page-title {
   font-weight: 600;
   color: #333;
+  margin-bottom: 0.25rem; /* Adiciona um espaço abaixo do título */
+}
+
+/* ================================== */
+/* === NOVOS ESTILOS === */
+/* ================================== */
+
+.page-details {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .page-url {
@@ -41,7 +55,12 @@ tbody tr:last-child td {
   color: #888;
 }
 
-.sparkline-wrapper {
-  width: 120px;
-  height: 40px;
+.page-tag {
+  background-color: #f1f3f5; /* Cinza bem claro */
+  color: #555;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
+

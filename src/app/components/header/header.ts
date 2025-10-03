@@ -1,33 +1,39 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Importante para usar *ngFor
+import { CommonModule } from '@angular/common';
+
+// 1. Importamos o Módulo e os ícones que vamos usar
+import { LucideAngularModule, Search, ChevronDown, X, SlidersHorizontal } from 'lucide-angular';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [CommonModule], // Adicionamos o CommonModule aqui
+  imports: [
+    CommonModule,
+    LucideAngularModule // 2. Adicionamos o Módulo principal aos imports
+  ],
   templateUrl: './header.html',
   styleUrl: './header.scss'
 })
 export class HeaderComponent {
-  // Nosso array que guarda os filtros ativos
+  // 3. Expomos cada ícone como uma propriedade para ser usada no HTML
+  readonly SearchIcon = Search;
+  readonly ChevronDownIcon = ChevronDown;
+  readonly XIcon = X;
+  readonly SlidersHorizontalIcon = SlidersHorizontal;
+
   activeFilters: string[] = ['Visitante', 'Assinante'];
 
-  // Função para remover um filtro pelo seu índice no array
   removeFilter(indexToRemove: number): void {
     this.activeFilters.splice(indexToRemove, 1);
   }
 
-  // A CORREÇÃO ESTÁ AQUI: Mudamos o tipo de 'KeyboardEvent' para 'Event'
-  // Isso resolve o conflito de tipos com o template HTML.
   addFilter(event: Event): void {
-    // O resto da função continua igual e seguro, pois 'target' existe em 'Event'
     const inputElement = event.target as HTMLInputElement;
     const newFilterText = inputElement.value.trim();
 
-    // Adiciona o filtro apenas se o texto não estiver vazio
     if (newFilterText) {
       this.activeFilters.push(newFilterText);
-      inputElement.value = ''; // Limpa o campo de texto após adicionar
+      inputElement.value = '';
     }
   }
 }

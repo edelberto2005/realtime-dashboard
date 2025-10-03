@@ -1,3 +1,4 @@
+<!-- src/pages/dashboard/dashboard.html -->
 <div class="dashboard-grid" *ngIf="dashboardData">
 
   <div id="left-column" class="column-group">
@@ -16,8 +17,10 @@
 
   <div id="center-column" class="column-group">
     <div class="top-stats-wrapper">
-      <app-stat-block title="Hoje até agora..." [value]="dashboardData.pageviews.toString()" subtitle="Pageviews"></app-stat-block>
-      <app-stat-block title="Visitantes únicos" [value]="dashboardData.uv.toString()" subtitle="UV"></app-stat-block>
+      <!-- CORREÇÃO: Removemos o .toString() daqui -->
+      <app-stat-block title="Hoje até agora..." [value]="dashboardData.pageviews" subtitle="Pageviews"></app-stat-block>
+      <!-- E daqui também -->
+      <app-stat-block title="Visitantes únicos" [value]="dashboardData.uv" subtitle="UV"></app-stat-block>
     </div>
     <app-traffic-chart></app-traffic-chart>
     <app-top-pages-table [pages]="dashboardData.topPagesData"></app-top-pages-table>
@@ -30,3 +33,4 @@
   </div>
 
 </div>
+

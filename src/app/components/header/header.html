@@ -1,42 +1,59 @@
 <header class="main-header">
-  <!-- LINHA DO TÍTULO -->
   <div class="title-row">
     <h2>Real Time</h2>
     <p>Análise em tempo real</p>
   </div>
 
-  <!-- LINHA DOS CONTROLES (O CARD BRANCO) -->
   <div class="controls-bar">
-    <!-- PARTE ESQUERDA -->
     <div class="controls-left">
       <div class="search-box">
-        <span class="icon">&#x1F50D;</span> <!-- Ícone de lupa -->
+        <!-- Adereços de tamanho, cor e espessura aplicados aqui -->
+        <lucide-angular [img]="SearchIcon" [size]="16" color="#888" [strokeWidth]="2.2"></lucide-angular>
         <input type="text" placeholder="Pesquisar...">
       </div>
       <button class="dropdown-btn">
-        Todas as categorias <span class="icon-arrow">&#9662;</span>
+        Todas as categorias 
+        <lucide-angular [img]="ChevronDownIcon" [size]="14" color="#888" [strokeWidth]="2.2"></lucide-angular>
       </button>
       <button class="dropdown-btn">
-        Todos os autores <span class="icon-arrow">&#9662;</span>
+        Todos os autores 
+        <lucide-angular [img]="ChevronDownIcon" [size]="14" color="#888" [strokeWidth]="2.2"></lucide-angular>
       </button>
     </div>
 
-    <!-- PARTE DIREITA -->
     <div class="controls-right">
       <div class="filters-input">
         <span *ngFor="let filter of activeFilters; let i = index" class="filter-pill">
           {{ filter }}
-          <span class="close-icon" (click)="removeFilter(i)">&times;</span>
+          <lucide-angular 
+            [img]="XIcon" 
+            class="close-icon" 
+            (click)="removeFilter(i)"
+            [size]="15"
+            color="#6f42c1"
+            [strokeWidth]="2.5">
+          </lucide-angular>
         </span>
         <input 
           class="filter-add-input"
           type="text" 
           placeholder="Adicionar filtro..."
           (keyup.enter)="addFilter($event)">
-        <span class="icon icon-search-right">&#x1F50D;</span>
+        <lucide-angular 
+          [img]="SearchIcon" 
+          class="icon-search-right"
+          [size]="16"
+          color="#888"
+          [strokeWidth]="2.2">
+        </lucide-angular>
       </div>
       <button class="icon-btn">
-        <span class="icon">&#x2630;</span> <!-- Ícone de 'hamburger' como placeholder -->
+        <lucide-angular 
+          [img]="SlidersHorizontalIcon"
+          [size]="20"
+          color="#555"
+          [strokeWidth]="2.2">
+        </lucide-angular>
       </button>
     </div>
   </div>

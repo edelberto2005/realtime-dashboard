@@ -5,33 +5,34 @@
 }
 
 .card-container {
-  background-color: #8a2be2; // Roxo
+  background-color: #8a2be2; /* Roxo */
   color: #fff;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
   width: 100%; 
   min-height: 165px;
-  position: relative; // O container é a referência de posicionamento
-  // A linha text-align: left; foi removida daqui.
+  position: relative;
 }
 
 .main-stats {
-  // Aplicamos o posicionamento absoluto a este div
   position: absolute; 
   z-index: 1;
-  text-align: left; // Garantimos o alinhamento aqui
-
-  /* ============================================== */
-  /* ==== CONTROLE A POSIÇÃO DO TEXTO AQUI ==== */
-  /* ============================================== */
-  top: 25px;  // Distância do topo do card roxo
-  left: 30px; // Distância da esquerda do card roxo
+  text-align: left;
+  top: 18px;
+  left: 30px;
 }
 
 .title-section {
-  .title { font-size: 1rem; }
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  .title {
+    font-size: 1.0rem;
+    color: #dac5f4;
+  }
   .visitors-count {
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     font-weight: bold;
     margin-top: 0.5rem;
   }
@@ -42,11 +43,8 @@
   z-index: 2;
   top: 30%;
   left: 44%;
-
-  background-color: #fff; // Este será o fundo do "corpo"
-  overflow: hidden; // 2. IMPORTANTE: Garante que os filhos respeitem as bordas arredondadas
-  
-  /* Estilos do card (sombra, etc.) permanecem os mesmos */
+  background-color: #fff;
+  overflow: hidden;
   color: #333;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -60,39 +58,28 @@
 .comparison-header {
   font-weight: bold;
   display: flex;
-  align-items: center;
+  align-items: center; /* Esta é a propriedade chave para o alinhamento vertical */
   gap: 0.5rem;
-  
-  /* ============================================== */
-  /* ==== MUDANÇAS AQUI ==== */
-  /* ============================================== */
-  background-color: #eceff1; // 3. Cor de fundo cinza clara para o header
-  padding: 0.5rem 0.75rem; // 4. Adicionamos o padding aqui
-  border-bottom: 1px solid #eee; // Adiciona uma linha divisória sutil
+  background-color: #eceff1;
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid #eee;
+  font-size: 0.85rem; /* Tamanho da fonte do cabeçalho separado */
+  font-weight: 500;
+
+  /* Regra para garantir que o ícone se alinhe perfeitamente com o texto */
+  lucide-angular {
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 .comparison-body {
   color: #555;
-  padding: 0.5rem; // 5. Adicionamos o padding aqui
+  padding: 0.5rem;
 }
 
-.title-section {
-  // PASSO CRÍTICO: Usamos flexbox para empilhar os elementos
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start; // Garante que fiquem alinhados à esquerda
-
-  .title {
-    font-size: 1.0rem;
-    color: #dac5f4;
-  }
-  .visitors-count {
-    font-size: 2.5rem;
-    font-weight: bold;
-    margin-top: 0.5rem; // Espaçamento entre o título e o número
-  }
+.highlight-count { 
+  color: #8a2be2; 
+  font-weight: bold; 
 }
 
-.comparison-body { color: #555;}
-.highlight-count { color: #8a2be2; font-weight: bold; }
-.icon-clock::before { content: '🕒'; }
