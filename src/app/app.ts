@@ -1,15 +1,14 @@
-// src/app/app.ts
-
 import { Component } from '@angular/core';
-import { Header } from './components/header/header';
 import { DashboardComponent } from '../pages/dashboard/dashboard';
+// A CORREÇÃO ESTÁ AQUI 👇
+import { HeaderComponent } from './components/header/header';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    Header,
-    // E CORREÇÃO AQUI TAMBÉM 👇
+    // E AQUI TAMBÉM 👇
+    HeaderComponent,
     DashboardComponent
   ],
   templateUrl: './app.html',

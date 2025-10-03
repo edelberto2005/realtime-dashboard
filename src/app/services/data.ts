@@ -67,10 +67,11 @@ export class DataService {
         { label: 'Facebook', value: this._generateRandomNumber(80, 150) },
         { label: 'Google Search', value: this._generateRandomNumber(50, 100) },
       ],
+      // CORREÇÃO: Adicionando a propriedade 'trendData' de volta
       topPagesData: [
-        { uv: this._generateRandomNumber(50, 100), pageTitle: 'Correio do Povo', pageUrl: 'tamba.com.br/', engagedTime: `0:${this._generateRandomNumber(10, 50)}`, scrolling: this._generateRandomNumber(70, 95) },
-        { uv: this._generateRandomNumber(20, 50), pageTitle: 'Adolescente mata pais e irmão...', pageUrl: 'tamba.com.br/', engagedTime: `0:${this._generateRandomNumber(10, 50)}`, scrolling: this._generateRandomNumber(70, 95) },
-        { uv: this._generateRandomNumber(10, 30), pageTitle: 'Acúmulo de água alaga ruas...', pageUrl: 'tamba.com.br/', engagedTime: `0:${this._generateRandomNumber(10, 50)}`, scrolling: this._generateRandomNumber(70, 95) },
+        { uv: this._generateRandomNumber(50, 100), pageTitle: 'Correio do Povo', pageUrl: 'tamba.com.br/', engagedTime: `0:${this._generateRandomNumber(10, 50)}`, scrolling: this._generateRandomNumber(70, 95), trendData: this._generateTrendArray(10, 10, 80) },
+        { uv: this._generateRandomNumber(20, 50), pageTitle: 'Adolescente mata pais e irmão...', pageUrl: 'tamba.com.br/', engagedTime: `0:${this._generateRandomNumber(10, 50)}`, scrolling: this._generateRandomNumber(70, 95), trendData: this._generateTrendArray(10, 20, 60) },
+        { uv: this._generateRandomNumber(10, 30), pageTitle: 'Acúmulo de água alaga ruas...', pageUrl: 'tamba.com.br/', engagedTime: `0:${this._generateRandomNumber(10, 50)}`, scrolling: this._generateRandomNumber(70, 95), trendData: this._generateTrendArray(10, 40, 50) },
       ],
       pageCategoriesData: [
         { label: 'Política', value: this._generateRandomNumber(15000, 20000) },
@@ -86,4 +87,10 @@ export class DataService {
     const str = (Math.random() * (max - min) + min).toFixed(decimals);
     return parseFloat(str);
   }
+  
+  // CORREÇÃO: Adicionando a função auxiliar de volta
+  private _generateTrendArray(length: number, min: number, max: number): number[] {
+    return Array.from({ length }, () => this._generateRandomNumber(min, max));
+  }
 }
+

@@ -1,34 +1,44 @@
 <header class="main-header">
+  <!-- LINHA DO TÍTULO -->
   <div class="title-row">
     <h2>Real Time</h2>
     <p>Análise em tempo real</p>
   </div>
 
+  <!-- LINHA DOS CONTROLES (O CARD BRANCO) -->
   <div class="controls-bar">
-    <div class="search-box">
-      <span class="icon">&#x1F50D;</span> <input type="text" placeholder="Pesquisar...">
+    <!-- PARTE ESQUERDA -->
+    <div class="controls-left">
+      <div class="search-box">
+        <span class="icon">&#x1F50D;</span> <!-- Ícone de lupa -->
+        <input type="text" placeholder="Pesquisar...">
+      </div>
+      <button class="dropdown-btn">
+        Todas as categorias <span class="icon-arrow">&#9662;</span>
+      </button>
+      <button class="dropdown-btn">
+        Todos os autores <span class="icon-arrow">&#9662;</span>
+      </button>
     </div>
 
-    <button class="dropdown-btn">
-      Todas as categorias <span class="icon-arrow">&#9662;</span>
-    </button>
-    <button class="dropdown-btn">
-      Todos os autores <span class="icon-arrow">&#9662;</span>
-    </button>
-
-    <div class="filters-input">
-      <span class="filter-pill">
-        Visitante <span class="close-icon">&times;</span>
-      </span>
-      <span class="filter-pill">
-        Assinante <span class="close-icon">&times;</span>
-      </span>
-      <span class="icon icon-search-right">&#x1F50D;</span>
+    <!-- PARTE DIREITA -->
+    <div class="controls-right">
+      <div class="filters-input">
+        <span *ngFor="let filter of activeFilters; let i = index" class="filter-pill">
+          {{ filter }}
+          <span class="close-icon" (click)="removeFilter(i)">&times;</span>
+        </span>
+        <input 
+          class="filter-add-input"
+          type="text" 
+          placeholder="Adicionar filtro..."
+          (keyup.enter)="addFilter($event)">
+        <span class="icon icon-search-right">&#x1F50D;</span>
+      </div>
+      <button class="icon-btn">
+        <span class="icon">&#x2630;</span> <!-- Ícone de 'hamburger' como placeholder -->
+      </button>
     </div>
-
-    <div class="spacer"></div>
-
-    <button class="icon-btn">
-      <span class="icon">&#x2630;</span> </button>
   </div>
 </header>
+

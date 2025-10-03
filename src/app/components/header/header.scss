@@ -1,6 +1,5 @@
-
 .main-header {
-  padding: 1.5rem 2rem; // Espaçamento geral
+  padding: 1.5rem 2rem;
 }
 
 .title-row {
@@ -11,6 +10,7 @@
     font-size: 1.8rem;
     font-weight: 600;
   }
+
   p {
     margin: 0;
     color: #888;
@@ -28,27 +28,45 @@
   gap: 1rem;
 }
 
+.controls-left,
+.controls-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.controls-left {
+  flex-basis: 50%;
+  flex-shrink: 0;
+}
+
+.controls-right {
+  min-width: 0;
+  flex-grow: 1;
+}
+
+
 .icon {
   color: #888;
 }
 
-/* INPUTS E BOTÕES */
 
-.search-box, .filters-input {
+
+.search-box {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   padding: 0.6rem;
-  flex-grow: 1; // Faz com que ocupem o espaço disponível
+  flex-grow: 1;
+}
 
-  input {
-    border: none;
-    outline: none;
-    font-size: 0.9rem;
-    width: 100%;
-  }
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+  width: 100%;
 }
 
 .dropdown-btn {
@@ -62,30 +80,46 @@
   font-size: 0.9rem;
   color: #555;
   cursor: pointer;
-  white-space: nowrap; // Impede que o texto quebre
+  white-space: nowrap;
 }
 
 .icon-arrow {
   font-size: 0.7rem;
 }
 
-/* FILTROS COM "PILLS" */
-
 .filters-input {
-  background-color: #f9f9f9; // Fundo cinza claro
-  flex-grow: 2; // Faz este campo ser maior que os outros
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0.6rem;
+  background-color: #f9f9f9;
+  flex-grow: 1;
+
+  overflow-x: auto;
+  min-width: 250px;
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .filter-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background-color: #e9d8ff; // Roxo bem claro
+  background-color: #e9d8ff;
   color: #6f42c1;
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .close-icon {
@@ -93,14 +127,18 @@
   font-weight: bold;
 }
 
-.icon-search-right {
-  margin-left: auto; // Empurra o ícone de lupa para a direita
+.filter-add-input {
+  border: none;
+  background-color: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  flex-grow: 1;
+  min-width: 100px;
 }
 
-/* ESPAÇADOR E BOTÃO FINAL */
 
-.spacer {
-  flex-grow: 1; // Ocupa todo o espaço restante para empurrar o botão para o final
+.icon-search-right {
+  margin-left: auto;
 }
 
 .icon-btn {
@@ -109,7 +147,7 @@
   padding: 0.6rem;
   border-radius: 8px;
   cursor: pointer;
-  
+
   .icon {
     font-size: 1.2rem;
   }

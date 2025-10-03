@@ -7,6 +7,7 @@
         <th>Página</th>
         <th>Tempo Engajado</th>
         <th>% Scrolling</th>
+        <th>Tendência</th>
       </tr>
     </thead>
     <tbody>
@@ -18,7 +19,12 @@
         </td>
         <td>{{ page.engagedTime }}</td>
         <td>{{ page.scrolling }}%</td>
+        <td>
+          <!-- Aqui entrará o nosso novo componente de gráfico estático -->
+          <app-sparkline-chart></app-sparkline-chart>
+        </td>
       </tr>
     </tbody>
   </table>
 </div>
+
