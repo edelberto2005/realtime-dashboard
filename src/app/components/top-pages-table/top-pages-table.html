@@ -1,33 +1,41 @@
 <div class="table-card-container">
-  <h3 class="card-title">Páginas Mais Acessadas</h3>
-  <table class="pages-table">
-    <thead>
-      <tr>
-        <th>UV</th>
-        <th>Página</th>
-        <th>Tempo Engajado</th>
-        <th>% Scrolling</th>
-        <th>Tendência</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let page of pages">
-        <td>{{ page.uv }}</td>
-        <td>
-          <div class="page-title">{{ page.pageTitle }}</div>
-          <div class="page-details">
-            <span class="page-url">{{ page.pageUrl }}</span>
-            <lucide-angular [img]="PaperclipIcon" [size]="14" color="#888"></lucide-angular>
-            <span *ngFor="let tag of page.tags" class="page-tag">{{ tag }}</span>
-          </div>
-        </td>
-        <td>{{ page.engagedTime }}</td>
-        <td>{{ page.scrolling }}%</td>
-        <td>
-          <app-sparkline-chart></app-sparkline-chart>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+    <div class="table-header">
+        <div>
+            <h3 class="card-title">Páginas Mais Acessadas</h3>
+            <p class="card-subtitle">Principais artigos ordenados por engajamento</p>
+        </div>
+        <button class="icon-btn">
+            <lucide-angular [img]="FilePlus2Icon" [size]="20" color="#555" [strokeWidth]="2.2">
+            </lucide-angular>
+        </button>
+    </div>
+    <table class="pages-table">
+        <thead>
+            <tr>
+                <th>UV</th>
+                <th>Página</th>
+                <th>Tempo Engajado</th>
+                <th>% Scrolling</th>
+                <th>Tendência</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let page of pages">
+                <td>{{ page.uv }}</td>
+                <td>
+                    <div class="page-title">{{ page.pageTitle }}</div>
+                    <div class="page-details">
+                        <span class="page-url">{{ page.pageUrl }}</span>
+                        <lucide-angular [img]="Link" [size]="14" color="#888"></lucide-angular>
+                        <span *ngFor="let tag of page.tags" class="page-tag">{{ tag }}</span>
+                    </div>
+                </td>
+                <td>{{ page.engagedTime }}</td>
+                <td>{{ page.scrolling }}%</td>
+                <td>
+                    <app-sparkline-chart></app-sparkline-chart>
+                </td>
+            </tr>
+        </tbody>
+    </table>
 </div>
-

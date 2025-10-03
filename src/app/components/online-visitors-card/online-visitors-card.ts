@@ -14,7 +14,9 @@ import { LucideAngularModule, Info } from 'lucide-angular';
   styleUrl: './online-visitors-card.scss'
 })
 export class OnlineVisitorsCardComponent {
+  //número de visitantes online, passado pelo componente pai
   @Input() count: number = 0;
 
+  //icone sendo passado para ser usado no html
   readonly InfoIcon = Info;
 }

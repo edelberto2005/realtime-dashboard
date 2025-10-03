@@ -1,4 +1,3 @@
-/* src/app/components/online-visitors-card/online-visitors-card.scss */
 :host {
   display: block;
   position: relative; 
@@ -58,15 +57,14 @@
 .comparison-header {
   font-weight: bold;
   display: flex;
-  align-items: center; /* Esta é a propriedade chave para o alinhamento vertical */
+  align-items: center;
   gap: 0.5rem;
   background-color: #eceff1;
   padding: 0.25rem 0.5rem;
   border-bottom: 1px solid #eee;
-  font-size: 0.85rem; /* Tamanho da fonte do cabeçalho separado */
+  font-size: 0.85rem;
   font-weight: 500;
 
-  /* Regra para garantir que o ícone se alinhe perfeitamente com o texto */
   lucide-angular {
     display: inline-flex;
     align-items: center;

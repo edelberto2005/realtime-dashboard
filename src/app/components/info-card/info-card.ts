@@ -8,7 +8,6 @@ import { Component, Input } from '@angular/core';
   styleUrl: './info-card.scss'
 })
 export class InfoCardComponent {
-  // @Input() permite que essas propriedades sejam passadas pelo componente pai
-  @Input() title: string = ''; // Valor padrão para evitar erros
+  @Input() title: string = '';
   @Input() value: string = '';
 }

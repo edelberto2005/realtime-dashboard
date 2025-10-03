@@ -14,6 +14,9 @@ export interface SimpleListItem {
   styleUrl: './simple-list-card.scss'
 })
 export class SimpleListCardComponent {
+  //título do card passado pelo componente pai
   @Input() title: string = '';
+
+  //recebe o nome e um valor do objeto
   @Input() items: SimpleListItem[] = [];
 }

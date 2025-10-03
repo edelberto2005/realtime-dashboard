@@ -3,37 +3,32 @@
   display: grid;
   gap: 1.5rem;
 
-  // Definimos 3 colunas principais
   grid-template-columns: 350px 1fr 350px;
 
-  // Nosso mapa do layout, agora mais limpo
   grid-template-areas:
     "left-column center-column right-column";
 }
 
-/* Atribuímos cada grupo de colunas a uma área do mapa */
 #left-column { grid-area: left-column; }
 #center-column { grid-area: center-column; }
 #right-column { grid-area: right-column; }
 
 
-/* ESTILOS PARA ORGANIZAR OS GRUPOS INTERNOS */
-
-// Organiza os itens dentro de cada uma das 3 colunas
+//organiza os itens dentro de cada coluna verticalmente
 .column-group {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-// Organiza os 4 cards de info em um grid 2x2
+//organiza os 4 cards de informação em um grid 2x2
 .stats-group {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
-// Organiza os 2 cards do topo (Pageviews e UV) lado a lado
+//organiza os 2 cards do topo (Pageviews e UV) lado a lado
 .top-stats-wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;

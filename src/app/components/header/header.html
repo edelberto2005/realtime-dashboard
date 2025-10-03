@@ -5,18 +5,18 @@
   </div>
 
   <div class="controls-bar">
+
     <div class="controls-left">
       <div class="search-box">
-        <!-- Adereços de tamanho, cor e espessura aplicados aqui -->
         <lucide-angular [img]="SearchIcon" [size]="16" color="#888" [strokeWidth]="2.2"></lucide-angular>
         <input type="text" placeholder="Pesquisar...">
       </div>
       <button class="dropdown-btn">
-        Todas as categorias 
+        Todas as categorias
         <lucide-angular [img]="ChevronDownIcon" [size]="14" color="#888" [strokeWidth]="2.2"></lucide-angular>
       </button>
       <button class="dropdown-btn">
-        Todos os autores 
+        Todos os autores
         <lucide-angular [img]="ChevronDownIcon" [size]="14" color="#888" [strokeWidth]="2.2"></lucide-angular>
       </button>
     </div>
@@ -25,37 +25,18 @@
       <div class="filters-input">
         <span *ngFor="let filter of activeFilters; let i = index" class="filter-pill">
           {{ filter }}
-          <lucide-angular 
-            [img]="XIcon" 
-            class="close-icon" 
-            (click)="removeFilter(i)"
-            [size]="15"
-            color="#6f42c1"
+          <lucide-angular [img]="XIcon" class="close-icon" (click)="removeFilter(i)" [size]="15" color="#6f42c1"
             [strokeWidth]="2.5">
           </lucide-angular>
         </span>
-        <input 
-          class="filter-add-input"
-          type="text" 
-          placeholder="Adicionar filtro..."
-          (keyup.enter)="addFilter($event)">
-        <lucide-angular 
-          [img]="SearchIcon" 
-          class="icon-search-right"
-          [size]="16"
-          color="#888"
-          [strokeWidth]="2.2">
+        <input class="filter-add-input" type="text" placeholder="Adicionar filtro..." (keyup.enter)="addFilter($event)">
+        <lucide-angular [img]="SearchIcon" class="icon-search-right" [size]="16" color="#888" [strokeWidth]="2.2">
         </lucide-angular>
       </div>
       <button class="icon-btn">
-        <lucide-angular 
-          [img]="SlidersHorizontalIcon"
-          [size]="20"
-          color="#555"
-          [strokeWidth]="2.2">
+        <lucide-angular [img]="SlidersHorizontalIcon" [size]="20" color="#555" [strokeWidth]="2.2">
         </lucide-angular>
       </button>
     </div>
   </div>
 </header>
-

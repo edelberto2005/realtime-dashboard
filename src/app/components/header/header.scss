@@ -45,7 +45,6 @@
   flex-grow: 1;
 }
 
-/* Elementos de controle */
 .search-box {
   display: flex;
   align-items: center;
@@ -127,18 +126,12 @@
   cursor: pointer;
 }
 
-/* ================================== */
-/* === Estilização dos Ícones === */
-/* ================================== */
-
-/* A CORREÇÃO ESTÁ AQUI */
 lucide-angular {
   flex-shrink: 0;
-  display: inline-flex; /* MUDANÇA: de 'block' para 'inline-flex' */
-  align-items: center; /* Garante que o SVG interno também seja centralizado */
+  display: inline-flex;
+  align-items: center;
 }
 
-/* Mantemos o cursor pointer no ícone de fechar */
 .filter-pill .close-icon {
   cursor: pointer;
 }
